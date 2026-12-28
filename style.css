@@ -124,16 +124,19 @@ header {
   color: var(--papel);
 }
 
-/* al pasar el mouse, la foto se cambia por la animación (si el proyecto tiene una) */
+/* al pasar el mouse, la foto se cambia por la animación (si el proyecto tiene una).
+   En pantallas táctiles, script.js le pone la clase "animado" a uno al azar */
 .proyecto .animacion {
   display: none; /* parte escondida */
 }
 
-.proyecto:hover .animacion {
+.proyecto:hover .animacion,
+.animado .animacion {
   display: block;
 }
 
-.proyecto:hover .foto {
+.proyecto:hover .foto,
+.animado .foto {
   display: none;
 }
 
@@ -477,13 +480,17 @@ dialog[open] {
   border-radius: 50%;
 }
 
-/* CELULAR: esto se aplica solo si la pantalla mide 800px o menos de ancho.
+/* CELULAR: se aplica si la pantalla mide 800px o menos de ancho, o si es bien vertical
+   (3/4 o más angosta), como un celular con "sitio para computadoras".
    Va al final para que le gane a lo de arriba */
-@media (max-width: 800px) {
+@media (max-width: 800px), (max-aspect-ratio: 3/4) {
   /* la grilla pasa de 4 columnas a 2, con los proyectos primero */
   .grilla {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 60px auto 230px 230px 160px 200px auto;
+    /* max usa el más grande: en pantallas anchas las filas crecen con el ancho (vw) */
+    grid-template-rows:
+      60px auto max(230px, 45vw) max(230px, 45vw) max(160px, 30vw)
+      max(200px, 38vw) auto;
     grid-template-areas:
       "menu     menu"
       "bio      bio"

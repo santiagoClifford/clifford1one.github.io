@@ -28,6 +28,22 @@ window.addEventListener("popstate", function () {
   if (abierta) abierta.close();
 });
 
+// en pantallas táctiles no hay hover: cada 4 segundos se anima un proyecto al azar
+const conAnimacion = document.querySelectorAll(".proyecto:has(.animacion)");
+
+function animarUno() {
+  const anterior = document.querySelector(".animado");
+  if (anterior) anterior.classList.remove("animado");
+
+  const alAzar = Math.floor(Math.random() * conAnimacion.length);
+  conAnimacion[alAzar].classList.add("animado");
+}
+
+// no corre si la persona pidió menos movimiento en su celular
+if (matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)").matches) {
+  setInterval(animarUno, 4000);
+}
+
 // si la ficha se cierra con la × o con Esc, borra el paso que se había sumado
 document.querySelectorAll("dialog").forEach(function (ficha) {
   ficha.addEventListener("close", function () {

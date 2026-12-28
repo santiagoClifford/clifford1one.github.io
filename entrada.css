@@ -16,7 +16,7 @@
 
 /* mientras tiene esta clase, tapa toda la pantalla.
    Solo en pantallas grandes: en el celular se ven primero los proyectos */
-@media (min-width: 801px) {
+@media (min-width: 801px) and (min-aspect-ratio: 3/4) {
   .grilla > .completa {
     position: fixed;
     inset: 0; /* pegada a los cuatro bordes */
